@@ -83,7 +83,7 @@ const navLinks = [
         mobileMenuOpen ? 'max-h-48 border-b border-border' : 'max-h-0',
       ]"
     >
-      <nav className="max-w-6xl mx-auto px-6 py-5 flex flex-col gap-4">
+      <nav class="max-w-6xl mx-auto px-6 py-5 flex flex-col gap-4">
         <button
           v-for="link in navLinks"
           :key="link.id"

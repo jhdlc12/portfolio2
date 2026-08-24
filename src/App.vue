@@ -1,5 +1,7 @@
 <script setup>
+import Hero from "./components/Hero.vue";
 import Navbar from "./components/Navbar.vue";
+import About from "./components/About.vue";
 import { ref } from "vue";
 
 const isDark = ref(true);
@@ -16,6 +18,8 @@ const toggleTheme = () => {
     ]"
   >
     <Navbar :is-dark="isDark" @toggle-theme="toggleTheme" />
+    <Hero />
+    <About />
   </div>
 </template>
 
