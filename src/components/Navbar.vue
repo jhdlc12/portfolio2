@@ -52,7 +52,8 @@ const navLinks = [
           aria-label="Toggle theme"
           class="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-all"
         >
-          {{ isDark ? "sun" : "moon" }}
+          <i v-if="isDark" class="fa-solid fa-sun"></i>
+          <i v-else class="fa-solid fa-moon"></i>
         </button>
       </nav>
 
@@ -62,14 +63,16 @@ const navLinks = [
           aria-label="Toggle theme"
           class="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground"
         >
-          {{ isDark ? "sun" : "moon" }}
+          <i v-if="isDark" class="fa-solid fa-sun"></i>
+          <i v-else class="fa-solid fa-moon"></i>
         </button>
         <button
           @click="setMobileMenuOpen(!mobileMenuOpen)"
           aria-label="Toggle menu"
           class="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground"
         >
-          {{ mobileMenuOpen ? "x" : "−" }}
+          <i v-if="mobileMenuOpen" class="fa-solid fa-times"></i>
+          <i v-else class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
