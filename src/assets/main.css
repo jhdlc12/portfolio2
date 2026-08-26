@@ -120,6 +120,10 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @theme inline {
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Outfit", system-ui, sans-serif;
