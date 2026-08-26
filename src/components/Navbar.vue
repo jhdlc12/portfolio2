@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
+import { useScrollTo } from "@/composables/useScrollTo";
 
 defineProps({
   isDark: {
@@ -10,12 +11,28 @@ defineProps({
 
 const emit = defineEmits(["toggle-theme"]);
 const mobileMenuOpen = ref(false);
+const scrolled = ref(false);
+
+const handleScroll = () => {
+  scrolled.value = window.scrollY > 20;
+};
+
+onMounted(() => {
+  window.addEventListener("scroll", handleScroll);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", handleScroll);
+});
+
 const setMobileMenuOpen = (value) => {
   mobileMenuOpen.value = value;
 };
 const toggleTheme = () => {
   emit("toggle-theme");
 };
+
+const { scrollTo } = useScrollTo();
 
 const navLinks = [
   { label: "About", id: "about" },
@@ -25,13 +42,19 @@ const navLinks = [
 </script>
 <template>
   <header
-    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent"
+    :class="[
+      'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+      scrolled
+        ? 'bg-background/85 backdrop-blur-lg border-b border-border'
+        : 'bg-transparent border-b border-transparent',
+    ]"
   >
     <div
       class="max-w-6xl mx-auto px-6 h-[60px] flex items-center justify-between"
     >
       <button
-        class="font-mono text-xs font-semibold tracking-[0.2em] uppercase hover:opacity-60 transition-opacity"
+        @click="scrollTo('hero')"
+        class="font-mono text-xs font-semibold tracking-[0.2em] uppercase hover:opacity-60 transition-opacity cursor-pointer"
       >
         <span class="text-accent">&lt;</span>
         jhdlc.porfolio
@@ -41,8 +64,9 @@ const navLinks = [
       <nav class="hidden md:flex items-center gap-8">
         <button
           v-for="link in navLinks"
-          key="{link.id}"
-          class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          :key="link.id"
+          @click="scrollTo(link.id)"
+          class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
         >
           {{ link.label }}
         </button>
@@ -50,7 +74,7 @@ const navLinks = [
         <button
           @click="toggleTheme"
           aria-label="Toggle theme"
-          class="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-all"
+          class="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-all cursor-pointer"
         >
           <i v-if="isDark" class="fa-solid fa-sun"></i>
           <i v-else class="fa-solid fa-moon"></i>
@@ -61,7 +85,7 @@ const navLinks = [
         <button
           @click="toggleTheme"
           aria-label="Toggle theme"
-          class="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground"
+          class="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-all cursor-pointer"
         >
           <i v-if="isDark" class="fa-solid fa-sun"></i>
           <i v-else class="fa-solid fa-moon"></i>
@@ -69,7 +93,7 @@ const navLinks = [
         <button
           @click="setMobileMenuOpen(!mobileMenuOpen)"
           aria-label="Toggle menu"
-          class="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground"
+          class="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-all cursor-pointer"
         >
           <i v-if="mobileMenuOpen" class="fa-solid fa-times"></i>
           <i v-else class="fa-solid fa-bars"></i>
@@ -88,7 +112,7 @@ const navLinks = [
           v-for="link in navLinks"
           :key="link.id"
           @click="scrollTo(link.id)"
-          class="text-sm font-medium text-left text-muted-foreground hover:text-foreground transition-colors"
+          class="text-sm font-medium text-left text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
         >
           {{ link.label }}
         </button>

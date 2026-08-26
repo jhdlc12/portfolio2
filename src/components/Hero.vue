@@ -1,4 +1,8 @@
-<script setup></script>
+<script setup>
+import { useScrollTo } from "@/composables/useScrollTo";
+
+const { scrollTo } = useScrollTo();
+</script>
 <template>
   <section
     id="hero"
@@ -14,12 +18,12 @@
       class="absolute bottom-1/4 -right-20 w-[400px] h-[400px] rounded-full blur-[120px] opacity-[0.06] dark:opacity-[0.10] bg-cyan-400 pointer-events-none"
     />
 
-    <div class="max-w-6xl mx-auto w-full pt-24 pb-16">
+    <div class="max-w-6xl mx-auto w-full md:pt-24 pb-16">
       <div>
         <p
           class="font-mono text-[10px] tracking-[0.35em] text-muted-foreground uppercase mb-7"
         >
-          — Associate Web Developer
+          — Web Developer
         </p>
 
         <h1
@@ -37,19 +41,23 @@
         <p
           class="max-w-lg text-muted-foreground text-lg leading-relaxed mb-12 font-light"
         >
-          I craft responsive web experiences, mobile apps, and digital tools.
+          <!-- I craft responsive web experiences, mobile apps, and digital tools.
           Currently learning, always building — turning ideas into working
-          software one commit at a time.
+          software one commit at a time. -->
+          I build responsive web applications and digital tools with a focus on
+          clean interfaces, practical solutions, and continuous improvement.
         </p>
 
         <div class="flex flex-wrap gap-4">
           <button
+            @click="scrollTo('projects')"
             class="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background text-sm font-semibold rounded-full hover:opacity-75 transition-opacity"
           >
             View Projects
             <i class="fa fa-arrow-right"></i>
           </button>
           <button
+            @click="scrollTo('contact')"
             class="inline-flex items-center gap-2 px-6 py-3 border border-border text-sm font-medium rounded-full hover:bg-secondary transition-colors"
           >
             Get in Touch
